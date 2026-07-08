@@ -4,8 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Console Rock Paper Scissors Game</title>
+    <style>
+        body{
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+        }
+        #scores{
+            background-color: antiquewhite;
+            padding: 1rem;
+            font-weight: 900;
+        }
+    </style>
 </head>
 <body>
+    <div>
+        <button>rock</button>
+        <button>paper</button>
+        <button>scissors</button>
+    </div>
+    <div id="Display">
+        <div id="scores">You(<span id="hScore">0</span>) vs Computer(<span id="cScore">0</span>)</div>
+        <div id="resultDisplay"></div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>

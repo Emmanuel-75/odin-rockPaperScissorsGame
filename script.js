@@ -1,3 +1,20 @@
+const buttons = document.querySelectorAll("button");
+const resultDisplay = document.querySelector("#resultDisplay");
+const hScore = document.querySelector("#hScore");
+const cScore = document.querySelector("#cScore");
+
+buttons.forEach((button) =>
+  button.addEventListener("click", () => {
+    const roundResult = playRound(button.textContent, getComputerChoice());
+    const score = document.createElement("p");
+    score.textContent = roundResult;
+    resultDisplay.appendChild(score);
+    hScore.textContent = humanScore;
+    cScore.textContent = computerScore;
+    if (humanScore == 5 || computerScore == 5) endGame();
+  }),
+);
+
 // Function logic to get the computer choice
 let getComputerChoice = function () {
   let optionPicker = Math.floor(Math.random() * 3);
@@ -10,14 +27,6 @@ let getComputerChoice = function () {
     computerDecision = "scissors";
   }
   return computerDecision;
-};
-
-// Function logic to get the human choice
-let getHumanChoice = () => {
-  let humanDecision = prompt("Enter a choice between rock, paper and scissors")
-    .trim()
-    .toLowerCase();
-  return humanDecision;
 };
 
 // Declare player score variables
@@ -53,29 +62,13 @@ function playRound(humanChoice, computerChoice) {
   }
 }
 
-// Logs result of a round
-function playGame() {
-  let humanChoice = getHumanChoice();
-  let computerChoice = getComputerChoice();
-  console.log(playRound(humanChoice, computerChoice));
-  console.log(
-    `Human Choice(${humanScore}) vs Computer Choice(${computerScore})`,
-  );
-}
-
-// Logic for 5 rounds and logging of a final round
-function gameLogic() {
-  let NumberOfRoundsLeft = 5;
-  while (NumberOfRoundsLeft > 0) {
-    playGame();
-    NumberOfRoundsLeft--;
+function endGame() {
+  const lastRoundMessage = document.createElement("p");
+  if (humanScore == 5) {
+    lastRoundMessage.textContent = "🥳 You won!!";
+  } else if (computerScore == 5) {
+    lastRoundMessage.textContent = "🥲 You lost!!";
   }
-  console.log("FINAL RESULT:");
-  humanScore == computerScore
-    ? console.log("That was a tie")
-    : humanScore > computerScore
-      ? console.log("You win")
-      : console.log("You lose");
+  resultDisplay.appendChild(lastRoundMessage);
+  buttons.forEach((button) => (button.disabled = "true"));
 }
-
-gameLogic();
